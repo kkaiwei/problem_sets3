@@ -25,9 +25,7 @@ execute:
 
 ## Target outcomes
 
-Written **before** opening the data. These are quoted from the Study 6 Results paragraph
-(p. 408). They were identified from the paper before the data file was opened, and they are
-also the targets set in `reproducibilityReport.Rmd`. The full passage:
+For Part A, the target outcomes were specified in the supplied reproducibilityReport.Rmd. The following quotations and published values correspond to the Study 6 Results paragraph (p. 409). The full passage:
 
 > "One participant was excluded because of a computer malfunction during the game. Time-rich
 > participants rated the loss as more expensive when they thought about a small account
@@ -375,7 +373,7 @@ Agent's own claim about success, and whether it was right: Claude claimed that a
 
 ## Time
 
-- Your time (hours): 10 minutes
+- Your time (hours): Approximately 0.5 hours (30 minutes).
 - Agent wall-clock time (hours): Approximately 0.10 hours (5 minutes 53 seconds, based on the completion message).
 - Stopped at the 4-hour cap? What remained: N/A
 
