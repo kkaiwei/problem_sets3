@@ -34,7 +34,7 @@ For Part A, the target outcomes were specified in the supplied reproducibilityRe
 > the small-account condition (M = 8.33, 95% CI = [7.14, 9.52]) and the large-account
 > condition (M = 8.83, 95% CI = [7.97, 9.69]). A 2 (scarcity condition) × 2 (account
 > condition) analysis of variance revealed a significant interaction, F(1, 69) = 5.16,
-> p < .05, ηp2 = .07." (Shah et al., 2015, p. 408)
+> p < .05, ηp2 = .07." (Shah et al., 2015, p. 409)
 
 Table 1 of the paper gives the Study 6 sample as N = 74 and n = 73 analysed.
 
