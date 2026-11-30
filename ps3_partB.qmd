@@ -1,0 +1,602 @@
+---
+title: "Reproducibility check: Feng & Rutledge (2024)"
+author: "Hazel"
+date: today
+format:
+  html:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Article
+
+- Citation and DOI: Feng, G. W., & Rutledge, R. B. (2024). Surprising sounds influence risky
+  decision making. *Nature Communications, 15*, 8027.
+  <https://doi.org/10.1038/s41467-024-51729-4>
+- Data/materials repository URL: <https://doi.org/10.17605/OSF.IO/PA75Q> (OSF). The
+  reproduction uses Feng and Rutledge's original Experiment 2 data and analysis code,
+  obtained through the OSF project linked in the paper. The downloaded files and their
+  provenance are documented in the Materials inventory below.
+- Part A (known case) or Part B (a classmate's project paper): **Part B** (a classmate's
+  project paper).
+- Part B only: the classmate's project repo, and which target outcome is its key effect:
+  Repo <https://github.com/psych251/feng2024>. The key effect is **Target 1**, the
+  Experiment 2 Rare − Common difference in risky choice. The classmate's project was used
+  to identify the relevant experiment and key effect. The calculations below use the
+  original authors' data and code; they do not analyse the classmate's newly collected data.
+
+## Target outcomes
+
+All three targets concern Experiment 2 (n = 200). The target list was recorded and saved
+on 2026-11-29, before the original authors' datasets or analysis code were opened for
+this check. During that preparation step, Claude extracted the quotations and published
+values from the paper PDF (`s41467-024-51729-4.pdf`) only. The checker identified Target 1
+as the classmate project's key effect using the project report.
+
+After the target list was saved, a fresh Claude Code session inventoried the materials
+and attempted the reproduction. The target definitions and published values below were
+retained. Page references use the article's printed pages (1–15), which match the PDF pages.
+
+| # | Target outcome (quoted) | Paper value(s) | Location in paper |
+|---|---|---|---|
+| 1 | **Key effect.** Rare − Common difference in risky choice: "In Experiment 2, we replicated the increased risk-taking effect, finding that participants chose the risky option 4.03 ± 1.06% (mean ± SEM) more on Rare compared to Common trials (p < 0.001, two-sided Wilcoxon signed rank test; Fig. 2A)." | Mean difference = +4.03 percentage points; **SEM** = 1.06; two-sided Wilcoxon signed rank test, p < 0.001; n = 200 | p. 3, Results ("Sensory prediction errors increase risk taking"). The Fig. 2A legend (p. 3) gives the same values. |
+| 2 | Rare − Common difference in repeating the previous choice: "Nevertheless, in Experiment 2, participants also stayed with their previous choice less frequently on Rare compared to Common trials (p < 0.001, two-sided Wilcoxon signed rank test, −3.62 ± 0.89%, mean ± SEM; Fig. 3A)." | Mean difference = −3.62 percentage points; **SEM** = 0.89; two-sided Wilcoxon signed rank test, p < 0.001; n = 200 | p. 4, Results ("Sensory prediction errors decrease choice perseveration"). The Fig. 3A legend (p. 5) gives only p < 0.001, not the estimate. |
+| 3 | Overall proportion of risky choices: "In Experiment 2 (n = 200), when the left-right spatial arrangement of options alternated every 10 trials, participants chose the risky option in 47.54 ± 0.98% of trials" | Mean = 47.54% of trials; ± 0.98, **presumably SEM** (see note 2); n = 200 | p. 3, Results ("Sensory prediction errors increase risk taking") |
+
+Notes recorded with the targets, before reproduction:
+
+1. **These are SEMs, not confidence intervals.** The paper reports no confidence intervals for
+   these or any other results. Every labelled "±" in the Results is mean ± SEM, and the
+   Fig. 2 and Fig. 3 legends both say "Error bars indicate SEM". The reproduction should
+   compute SEM (SD/√n across participants). It should not compare against CIs or present CIs
+   as the paper's values.
+2. **The "±" in Target 3 is not labelled.** The 47.54 ± 0.98% sentence does not say what the ±
+   is. The parallel Experiment 1 sentence just before it does ("53.16 ± 1.17% (mean ± SEM) of
+   trials", pp. 2–3), and so does every other "±" in the Results. The only SD in the paper is
+   participant age in the Methods ("29.0 ± 10.7 years, mean ± SD", p. 12). SEM is therefore
+   the most likely reading, but this is an inference to confirm during reproduction.
+3. **Units.** The paper writes the differences in Targets 1 and 2 as "%". Each is a
+   difference between two percentages (Rare minus Common), i.e. percentage points, averaged
+   across participants.
+4. **Definitions the paper gives,** for use in the reproduction step:
+   - Rare trials are those whose six-tone sequence "ended on a deviant tone" (p. 3):
+     AAAAAB or AAAAAC, 25% of trials. Common trials are AAAAAA, 75% of trials (Fig. 1
+     legend, p. 2).
+   - Choice repetition is "the percentage of trials in which the same choice (e.g.,
+     choosing the safe option) was made on consecutive trials" (p. 4).
+   - Experiment 2 had 120 trials per participant. The risky and safe options swapped sides
+     every 10 trials (Methods, p. 12).
+   - Rare vs. Common comparisons use two-sided Wilcoxon signed rank tests, with no
+     correction for multiple comparisons (Methods, p. 12).
+
+## Materials inventory
+
+All materials were downloaded on 2026-11-29 from the OSF project named in the paper
+(<https://osf.io/pa75q/>) into `osf_pa75q/` next to this file. The preregistration is in the
+project's OSF Storage. Everything else comes from the project's GitHub add-on, which mirrors
+<https://github.com/RutledgeLab/2024_sensory_surprises_risky_decisions>. That repository's
+latest commit at download time was `216c7c9` (2024-08-12). I downloaded the README, the
+LICENSE, all MATLAB code and the Experiment 2 data. The data for Experiments 1 and 3–7 are
+on OSF but were not downloaded, because no target uses them.
+
+| Item | Available? | Notes |
+|---|---|---|
+| Raw data | Yes (anonymized, trial-level) | `data_csv/Exp2_data_taskdata.csv` has one row per choice: 24,000 rows = 200 participants × 120 trials, 13 columns. `data_mat/Exp2_data.mat` holds the same data as a 200-element MATLAB struct array; this is the version the authors' script loads. The `.mat` also has fields the CSV lacks (`hdr`, `expectationCheck`, `phq_score`, `gad_score`, `TrialOutcomeOrder`, `ToneOrder`). The two files agree on every shared column (checked below). `data_csv/Exp2_data_subjdata.csv` gives timestamp, task name, age and `isFemale` for each participant. The original Gorilla export files are not posted. |
+| Processed data | No | There is no participant-level summary file. The script builds participant-level tables (`source_data_2a`, `source_data_3a`), but the lines that would save them are commented out (lines 103 and 184). I did not look for a Source Data file on the journal's site. |
+| Codebook / variable descriptions | Partial | There is no codebook; the README describes only the folders and scripts. The `.mat` field `hdr` names the 16 data columns. Five of them are named "empty", and column 6 holds 0/1 values that none of the downloaded scripts uses. The coding of `tone` (1 = AAAAAA, 2 = AAAAAB, 3 = AAAAAC) can be read off `toneMp3`. `gambled` = 1 means the risky option was chosen: `outcome` equals the certain amount on every `gambled` = 0 trial and a risky amount on every `gambled` = 1 trial (checked below). |
+| Analysis code | Yes (MATLAB, not run) | `run_mainfigures.m` (MATLAB R2022b). The Fig. 2A section (lines 63–103) and the Fig. 3A section (lines 141–184) compute each participant's percentages. `modelfree_avg_fourbarplot()` (lines 898–1014) computes the means, SEMs and `signrank` tests and prints them. MATLAB isn't installed on this machine, so I translated those lines to R below. |
+| Preregistration | Not for Experiment 2 | OSF Storage holds `Feng_preregistration_09012023.pdf`, dated 1 September 2023, with a target sample of 400. The paper (p. 12) says only Experiment 7 (n = 400) was preregistered. The Experiment 2 data were collected on 22 March 2021 (`subjectTimestamp`). |
+
+**Classmate's repository.** I checked <https://github.com/psych251/feng2024> (commit
+`4b67c86`) only to confirm the project and its key effect. Its `writeup/replication-report.qmd`
+is titled "Replication of Experiment 2 of Feng & Rutledge (2024, Nature Communications)". Its
+key statistic is the rare-minus-common difference in risk taking, 4.03 ± 1.06 (Results, p. 3),
+which is Target 1. I found this by searching the report for keywords. The search results also
+showed a few lines of the classmate's own analysis code, and a comment saying it reproduces
+4.03 ± 1.06 from the OSF data. Nothing from that repository was used below.
+
+## Reproduction
+
+This follows the authors' `run_mainfigures.m`. I translated the lines that produce Fig. 2A
+and Fig. 3A from MATLAB to R. Translation choices are noted in the code comments and
+summarised here:
+
+- **Sample and exclusions.** All 200 participants in the Experiment 2 file, with no
+  exclusions. The paper reports n = 200 and describes no exclusions beyond the headphone
+  pre-screen, which happened before the main task. The script excludes nobody.
+- **Missing responses.** None. Choices were self-paced and every one of the 24,000 trials has
+  a 0/1 choice. The authors' `'omitnan'` would therefore drop nothing.
+- **Rare vs. Common.** Common = `tone` 1 (AAAAAA); Rare = `tone` 2 or 3 (AAAAAB, AAAAAC). In
+  the script this is `common = t(:,16)==1; oddball = t(:,16)~=1`.
+- **Risky choice.** Each participant's percentage of risky choices: `mean(t(sel,7))*100`
+  over their 90 Common trials, their 30 Rare trials, and all 120 trials.
+- **Stay.** `stayed = diff(t(:,7))==0`, defined for trials 2–120. Each value is assigned to
+  the sequence heard before the *later* trial of the pair (`t(2:end,16)`). This compares
+  the choice on trial *t* with trial *t*−1 and classifies it by the tone heard before trial
+  *t*. Trial 1 has no previous choice, so each participant has 89 or 90 Common and 29 or 30
+  Rare stay observations.
+- **Aggregation.** Each participant's Rare − Common difference is computed first. The mean
+  and SEM (SD/√n, with n − 1 in the SD) are then taken across participants. The Wilcoxon
+  signed-rank test is run on the participant-level differences.
+
+All paths are relative to this file. `R.matlab` is used only to read the `.mat` file for
+the cross-check, and was installed for this report.
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(R.matlab)  # reads the authors' .mat file (used only for the cross-check)
+library(knitr)     # kable
+```
+
+```{r}
+#| label: load
+osf_dir <- "osf_pa75q"
+files <- c(task_csv = "data_csv/Exp2_data_taskdata.csv",
+           subj_csv = "data_csv/Exp2_data_subjdata.csv",
+           mat      = "data_mat/Exp2_data.mat",
+           script   = "run_mainfigures.m")
+
+# File sizes and checksums of the downloaded copies
+tibble(file  = files,
+       bytes = file.size(file.path(osf_dir, files)),
+       md5   = unname(tools::md5sum(file.path(osf_dir, files)))) |>
+  kable()
+
+# Trial-level and participant-level CSVs
+task <- read_csv(file.path(osf_dir, files[["task_csv"]]), show_col_types = FALSE)
+subj <- read_csv(file.path(osf_dir, files[["subj_csv"]]), show_col_types = FALSE)
+glimpse(task)
+
+# The .mat version: a struct array with 12 fields x 200 participants
+mat_raw <- readMat(file.path(osf_dir, files[["mat"]]))$alldata[, , 1]
+rownames(mat_raw)
+mat_hdr <- unlist(mat_raw["hdr", 1][[1]])
+mat_hdr  # column names of each participant's 120 x 16 `data` matrix
+
+mat <- map_dfr(seq_len(ncol(mat_raw)), \(i) {
+  m <- mat_raw["data", i][[1]]
+  colnames(m) <- make.unique(mat_hdr)
+  as_tibble(m) |>
+    mutate(participantPrivateID = as.numeric(mat_raw["ParticipantPrivateID", i][[1]]),
+           row_in_participant   = row_number())
+})
+```
+
+### Checks: data files, structure, coding, exclusions
+
+The CSV and the `.mat` the authors' script reads should hold identical data. Rows are
+matched by participant and position, because the script works on row position.
+
+```{r}
+#| label: check-csv-vs-mat
+csv_rows <- task |>
+  group_by(participantPrivateID) |>
+  mutate(row_in_participant = row_number()) |>
+  ungroup()
+both <- inner_join(csv_rows, mat, by = c("participantPrivateID", "row_in_participant"))
+
+tibble(participants_csv = n_distinct(task$participantPrivateID),
+       participants_mat = ncol(mat_raw),
+       rows_csv = nrow(task), rows_mat = nrow(mat), rows_matched = nrow(both),
+       same_participant_order = identical(unique(task$participantPrivateID),
+                                          unique(mat$participantPrivateID))) |>
+  kable()
+
+# Column-by-column agreement. The script uses .mat columns 3 (Certain), 7 (Gambled), 16 (Tone).
+both |>
+  summarise(Trial = all(trial == Trial), Certain = all(certain == Certain),
+            Gain = all(gain == Gain), Loss = all(loss == Loss),
+            Gambled = all(gambled == Gambled), Outcome = all(outcome == Outcome),
+            Tone = all(tone == Tone), TotalScore = all(totalScore == TotalScore),
+            RT_max_abs_diff = max(abs(reactionTime - RT)),
+            TimeElapsed_max_abs_diff = max(abs(timeElapsed - TimeElapsed))) |>
+  pivot_longer(everything(), names_to = "mat_column", values_to = "agreement",
+               values_transform = as.character) |>
+  kable()
+```
+
+```{r}
+#| label: check-structure
+# Trials per participant, trial order, and Common/Rare counts (the design has 90/30)
+task |>
+  group_by(participantPrivateID) |>
+  summarise(n_trials = n(),
+            trials_in_order = identical(trial, as.numeric(1:120)),
+            n_common = sum(tone == 1), n_rare = sum(tone != 1)) |>
+  count(n_trials, trials_in_order, n_common, n_rare, name = "participants") |>
+  kable()
+
+# Missing values in any column of the trial-level file
+colSums(is.na(task))
+
+# Tone coding
+task |> count(tone, toneMp3, name = "trials") |> kable()
+
+# Choice coding: gambled = 0 always pays the certain amount, gambled = 1 a risky amount
+task |>
+  mutate(outcome_equals = case_when(outcome == certain ~ "certain amount",
+                                    outcome == gain    ~ "risky amount (gain column)",
+                                    outcome == loss    ~ "risky amount (loss column)",
+                                    .default = "other")) |>
+  count(gambled, outcome_equals, name = "trials") |>
+  kable()
+```
+
+**Exclusions.** None were applied. The paper reports n = 200 for Experiment 2, and the file
+has 200 participants with complete data. The paper describes no exclusion rules for this
+experiment. Its only screen was the headphone check, which happened before the main task.
+The authors' script also applies none. The `.mat` file has an `expectationCheck` field
+(three 0/1 values per participant). This appears to relate to the sequence-identification
+questions mentioned on p. 12, but the field is undocumented, and neither the script nor the
+paper uses it to exclude anyone in Experiment 2. Its distribution is shown for completeness.
+There are no response-time exclusions in the paper or the script either, although a few
+response times are extreme.
+
+```{r}
+#| label: check-exclusions
+n_distinct(task$participantPrivateID)  # paper: n = 200
+
+tibble(expectationCheck = map_chr(seq_len(ncol(mat_raw)), \(i)
+         paste(as.integer(mat_raw["expectationCheck", i][[1]]), collapse = " "))) |>
+  count(expectationCheck, name = "participants") |>
+  kable()
+
+summary(task$reactionTime)  # seconds; not used for exclusions by the authors
+```
+
+### Preprocessing and aggregation
+
+```{r}
+#| label: preprocess
+trials <- task |>
+  arrange(participantPrivateID, trial) |>
+  group_by(participantPrivateID) |>
+  mutate(
+    rare  = tone != 1,  # authors: oddball = t(:,16) ~= 1
+    risky = gambled,    # authors: t(:,7); 1 = chose the risky option
+    # authors: stayed = diff(t(:,7)) == 0, classified by t(2:end,16), i.e. by the tone heard
+    # before the later trial of each pair. Trial 1 has no previous choice.
+    stay  = if_else(trial == 1, NA, risky == lag(risky))
+  ) |>
+  ungroup()
+
+# MATLAB's mean(x,'omitnan')*100 is sum/count*100; pct() does the same arithmetic in the
+# same order, so the participant-level values are the same doubles the script would compute.
+pct <- \(x) sum(x, na.rm = TRUE) / sum(!is.na(x)) * 100
+
+subj_level <- trials |>
+  group_by(participantPrivateID) |>
+  summarise(
+    n_common_risk = sum(!rare), n_rare_risk = sum(rare),
+    risky_common  = pct(risky[!rare]), risky_rare = pct(risky[rare]),
+    risky_overall = pct(risky),
+    n_common_stay = sum(!rare & !is.na(stay)), n_rare_stay = sum(rare & !is.na(stay)),
+    stay_common   = pct(stay[!rare]), stay_rare = pct(stay[rare]),
+    .groups = "drop") |>
+  mutate(risk_diff_raw = risky_rare - risky_common,
+         stay_diff_raw = stay_rare - stay_common,
+         # Every Rare - Common difference is a multiple of 100/232290 (denominators 29, 30, 89,
+         # 90), so unequal differences are at least 4e-4 points apart. Rounding to 10 dp only
+         # removes floating-point noise, so that differences that are mathematically equal
+         # are tied in the rank test. The unrounded version is in the sensitivity check below.
+         risk_diff = round(risk_diff_raw, 10),
+         stay_diff = round(stay_diff_raw, 10))
+
+nrow(subj_level)
+subj_level |> count(n_common_risk, n_rare_risk, n_common_stay, n_rare_stay,
+                    name = "participants") |> kable()
+```
+
+### Analysis
+
+```{r}
+#| label: helpers
+# Authors: std(x,'omitnan')./sqrt(sum(~isnan(x)))
+sem <- \(x) sd(x, na.rm = TRUE) / sqrt(sum(!is.na(x)))
+
+# Two-sided Wilcoxon signed-rank test, computed the way MATLAB's signrank() does by default
+# for more than 15 observations, as I understand it: zero differences dropped, normal
+# approximation, tie-corrected variance, no continuity correction. W is MATLAB's
+# stats.signedrank (R's V). MATLAB wasn't available to confirm the implementation, so it is
+# cross-checked against R's wilcox.test() and run with a continuity correction below.
+signrank_test <- function(x) {
+  x <- x[!is.na(x) & x != 0]
+  n <- length(x)
+  r <- rank(abs(x))  # average ranks for ties
+  W <- sum(r[x > 0])
+  tie_sizes <- table(r)
+  tieadj <- sum(tie_sizes^3 - tie_sizes) / 2
+  z <- (W - n * (n + 1) / 4) / sqrt((n * (n + 1) * (2 * n + 1) - tieadj) / 24)
+  tibble(n_nonzero = n, W = W, z = z, p = 2 * pnorm(-abs(z)))
+}
+
+describe <- \(x) tibble(n = sum(!is.na(x)), mean = mean(x), sd = sd(x), sem = sem(x))
+
+# Formatting helpers for the inline numbers in the Agent's summary
+fmt_W <- \(w) format(w, scientific = FALSE)
+fmt_p <- \(p) formatC(p, format = "e", digits = 2)
+```
+
+#### Targets 1 and 2: Rare − Common differences
+
+```{r}
+#| label: analysis
+# Context: Common and Rare means separately (percent)
+subj_level |>
+  summarise(across(c(risky_common, risky_rare, stay_common, stay_rare),
+                   list(mean = mean, sem = sem))) |>
+  pivot_longer(everything(), names_to = c("measure", "sequence", "stat"), names_sep = "_") |>
+  pivot_wider(names_from = stat, values_from = value) |>
+  kable(digits = 3)
+
+t1 <- bind_cols(describe(subj_level$risk_diff), signrank_test(subj_level$risk_diff))
+t2 <- bind_cols(describe(subj_level$stay_diff), signrank_test(subj_level$stay_diff))
+
+bind_rows(`1: risky choice, Rare - Common (pp)` = t1,
+          `2: stay, Rare - Common (pp)`         = t2, .id = "target") |>
+  mutate(p = format.pval(p, digits = 3)) |>
+  kable(digits = 4)
+
+# Cross-check against R's built-in test with the same settings
+map(list(target1 = subj_level$risk_diff, target2 = subj_level$stay_diff),
+    \(x) wilcox.test(x, mu = 0, exact = FALSE, correct = FALSE))
+```
+
+#### Target 3: overall risky choice and what "± 0.98" is
+
+```{r}
+#| label: analysis-target3
+t3 <- describe(subj_level$risky_overall)
+t3 |> kable(digits = 4)
+
+# Each participant has 120 trials, so the mean of participant means equals the pooled rate
+pct(trials$risky)
+
+# Which common uncertainty measure is 0.98 when rounded to 2 dp?
+tibble(measure = c("SEM (SD/sqrt(n))", "SD", "95% CI half-width, t", "95% CI half-width, normal"),
+       value   = c(t3$sem, t3$sd, qt(.975, t3$n - 1) * t3$sem, qnorm(.975) * t3$sem)) |>
+  mutate(rounded = round(value, 2), equals_paper_0.98 = rounded == 0.98) |>
+  kable(digits = 4)
+```
+
+#### Paper vs. reproduced
+
+```{r}
+#| label: analysis-compare
+compare <- tribble(
+  ~target, ~quantity,                     ~paper_mean, ~paper_pm, ~paper_p,
+  "1",     "Risky, Rare − Common (pp)",   4.03,        1.06,      "< 0.001",
+  "2",     "Stay, Rare − Common (pp)",    -3.62,       0.89,      "< 0.001",
+  "3",     "Risky, overall (%)",          47.54,       0.98,      "not tested"
+) |>
+  mutate(repro_mean = c(t1$mean, t2$mean, t3$mean),
+         repro_sem  = c(t1$sem,  t2$sem,  t3$sem),
+         repro_p    = c(format.pval(t1$p, digits = 3), format.pval(t2$p, digits = 3),
+                        "not tested"),
+         mean_match_2dp = round(repro_mean, 2) == paper_mean,
+         sem_match_2dp  = round(repro_sem, 2)  == paper_pm,
+         p_consistent   = c(t1$p < .001, t2$p < .001, NA))
+
+compare |> kable(digits = 4)
+```
+
+The authors' script prints these quantities with its own `fprintf` format (lines 936 and
+947). Applied to the reproduced values, that format gives the lines below. (W is the
+tie-handled value; see the sensitivity check.)
+
+```{r}
+#| label: authors-format
+fmt_line <- \(measure, t) sprintf(
+  "Exp. 2 %s rate diff: (meandiff = %.02f %s %.02f%%, W = %.0f, p = %.03f, two-sided Wilcoxon signed rank test)",
+  measure, t$mean, "±", t$sem, t$W, t$p)
+fmt_avg <- \(measure, x) sprintf("Exp. 2 average %s rate: (%.02f %s %.02f%%)",
+                                 measure, mean(x), "±", sem(x))
+cat(fmt_avg("risk taking", subj_level$risky_overall), fmt_line("risk taking", t1),
+    fmt_line("stay", t2), sep = "\n")
+```
+
+### Sensitivity checks
+
+**(a) Wilcoxon implementation details.** I can't run MATLAB here, so it is not certain which
+W and p the authors' script prints. Two details could change them:
+
+1. **Floating-point ties.** Unrounded, mathematically equal differences can differ in their
+   last bits, so raw doubles break some ties. I don't know for certain whether MATLAB's
+   `signrank` treats such near-equal values as tied.
+2. **Continuity correction.** R applies one by default.
+
+The table runs every combination.
+
+```{r}
+#| label: sensitivity-wilcoxon
+sens <- expand_grid(target = c("1", "2"), differences = c("rounded (ties exact)", "raw doubles"),
+            continuity_correction = c(FALSE, TRUE)) |>
+  mutate(x = pmap(list(target, differences), \(tg, df) {
+           col <- paste0(if (tg == "1") "risk" else "stay", "_diff",
+                         if (df == "raw doubles") "_raw" else "")
+           subj_level[[col]]
+         }),
+         test = map2(x, continuity_correction,
+                     \(x, cc) wilcox.test(x, exact = FALSE, correct = cc)),
+         distinct_abs_values = map_int(x, \(x) n_distinct(abs(x[x != 0]))),
+         W = map_dbl(test, \(t) unname(t$statistic)),
+         p = map_dbl(test, "p.value"),
+         p_below_.001 = p < .001) |>
+  select(-x, -test)
+sens |> kable(digits = 6)
+
+# Range across the four variants for each target
+sens_range <- sens |> group_by(target) |>
+  summarise(W_min = min(W), W_max = max(W), p_min = min(p), p_max = max(p))
+sens_range |> kable(digits = 6)
+```
+
+**(b) How stays are assigned to sequences (Target 2).** The paper defines staying as "the
+same choice … made on consecutive trials" (p. 4). It does not say whether a pair counts as
+Rare when the Rare sequence came before the later trial or before the earlier one. The
+authors' code uses the later trial, and so does the main analysis above. The other
+assignment is shown here only to show that the choice matters. It is not a candidate
+reproduction.
+
+```{r}
+#| label: sensitivity-stay
+alt <- trials |>
+  group_by(participantPrivateID) |>
+  mutate(rare_prev = lag(rare)) |>  # tone heard before the earlier trial of the pair
+  summarise(diff = round(pct(stay[rare_prev %in% TRUE]) - pct(stay[rare_prev %in% FALSE]), 10),
+            .groups = "drop")
+
+bind_rows(`later trial's sequence (authors' code; main analysis)` = t2,
+          `earlier trial's sequence`  = bind_cols(describe(alt$diff), signrank_test(alt$diff)),
+          .id = "stay assigned to") |>
+  mutate(p = format.pval(p, digits = 3)) |>
+  kable(digits = 4)
+```
+
+## Agent's summary of the reproduction
+
+*Written by the agent (Claude Code), not the checker.*
+
+Data, code and sample: the authors' Experiment 2 data from OSF (OSF.IO/PA75Q, served from
+the linked GitHub repository). I used the CSV export, which matches the `.mat` file the
+authors' script loads on every shared column. The sample is n = `r nrow(subj_level)`
+participants × 120 trials, with no exclusions and no missing responses. This matches the
+paper's n = 200. The method is a line-by-line R translation of the Fig. 2A and Fig. 3A code
+in `run_mainfigures.m`. The MATLAB script itself was not run because MATLAB is not
+installed here.
+
+**Outcomes I believe were reproduced:**
+
+1. **Target 1 (key effect), Rare − Common risky choice: matches at the paper's precision.**
+   Mean `r sprintf("%.4f", t1$mean)` pp, SEM `r sprintf("%.4f", t1$sem)`. These round to
+   `r sprintf("%.2f", t1$mean)` ± `r sprintf("%.2f", t1$sem)`; the paper reports
+   4.03 ± 1.06. The two-sided Wilcoxon signed-rank test gives
+   W = `r fmt_W(t1$W)`, z = `r sprintf("%.2f", t1$z)`, p = `r fmt_p(t1$p)`. The paper
+   reports p < 0.001.
+2. **Target 2, Rare − Common choice repetition: matches at the paper's precision.**
+   Mean `r sprintf("%.4f", t2$mean)` pp, SEM `r sprintf("%.4f", t2$sem)`. These round to
+   `r sprintf("%.2f", t2$mean)` ± `r sprintf("%.2f", t2$sem)`; the paper reports
+   −3.62 ± 0.89. The test gives W = `r fmt_W(t2$W)`, z = `r sprintf("%.2f", t2$z)`,
+   p = `r fmt_p(t2$p)`. The paper reports p < 0.001.
+3. **Target 3, overall risky choice: matches, and the ± is the SEM.** Mean
+   `r sprintf("%.4f", t3$mean)`%, SEM `r sprintf("%.4f", t3$sem)`. These round to
+   `r sprintf("%.2f", t3$mean)` ± `r sprintf("%.2f", t3$sem)`; the paper reports
+   47.54 ± 0.98. Of the candidate measures, only the SEM rounds to 0.98. The SD is
+   `r sprintf("%.2f", t3$sd)` and the 95% CI half-width is
+   `r sprintf("%.2f", qt(.975, t3$n - 1) * t3$sem)`. This confirms the inference in
+   note 2 of the Target outcomes.
+
+**Discrepancies:** none at the precision the paper reports.
+
+**Assumptions and caveats:**
+
+- **The authors' code was translated, not run.** The match depends on my reading of the
+  MATLAB code. The main points are listed at the top of the Reproduction section: Rare =
+  `tone` ≠ 1; stays assigned to the later trial's sequence; SEM = SD/√n with n − 1. Running
+  `run_mainfigures.m` in MATLAB R2022b would confirm the exact console output.
+- **The exact W and p are not confirmed.** The paper reports neither, only p < 0.001.
+  Depending on tie handling and continuity correction, the Target 1 statistic ranges from
+  W = `r fmt_W(sens_range$W_min[1])` to `r fmt_W(sens_range$W_max[1])` and p from
+  `r fmt_p(sens_range$p_min[1])` to `r fmt_p(sens_range$p_max[1])`.
+  For Target 2, W ranges from `r fmt_W(sens_range$W_min[2])` to `r fmt_W(sens_range$W_max[2])`
+  and p from `r fmt_p(sens_range$p_min[2])` to `r fmt_p(sens_range$p_max[2])`.
+  Every variant is below 0.001 (sensitivity check (a)). I
+  report the version that treats mathematically equal differences as ties and uses no
+  continuity correction. I believe that is what MATLAB's `signrank` computes, but I could
+  not check.
+- **Target 2 depends on how stays are assigned to sequences.** The paper's text doesn't say,
+  so I followed the authors' code. Assigning each pair to the earlier trial's sequence
+  instead gives `r sprintf("%.2f", mean(alt$diff))` ± `r sprintf("%.2f", sem(alt$diff))` pp
+  (sensitivity check (b)), which does not match the paper.
+- **No exclusions,** based on the paper (n = 200, no Experiment 2 exclusion rule) and the
+  script. The `expectationCheck` field and the extreme response times were not used to
+  exclude anyone.
+- **`R.matlab` was installed** for the `.mat` cross-check. It is not needed for the target
+  numbers.
+
+**Unfinished or not attempted:** running the original MATLAB script; the other Experiment 2
+statistics in the paper (the Bayes factors, the Experiment 1 vs. 2 rank-sum comparisons,
+the model-based results); and all other experiments. None of these are targets.
+
+## Checker's verdict
+
+Filled in by you, not the agent.
+
+| # | Paper value | Reproduced value | Verdict (exact / minor / major / not reproducible) | Reason for discrepancy |
+|---|---|---|---|---|
+| 1 | 4.03 ± 1.06; p < .001 | 4.0333 ± 1.0605 SEM; p ≈ .000092 | Exact | Mean and SEM match after rounding. The reproduced p-value satisfies the published threshold. |
+| 2 | −3.62 ± 0.89; p < .001 | −3.6218 ± 0.8872 SEM; p ≈ .000232 | Exact | Mean and SEM match after rounding. The reproduced p-value satisfies the published threshold. |
+| 3 | 47.54 ± 0.98% | 47.5417 ± 0.9819% SEM | Exact | The mean and calculated SEM match the published values after rounding, supporting the SEM interpretation of the unlabeled ± value. |
+
+Agent's own claim about success, and whether it was right: Claude claimed that all three targets matched the paper at its reported precision. My comparison of the rendered output with the paper supports that claim: the means and SEMs match after rounding, and both Wilcoxon p-values satisfy p < .001. Claude also disclosed that it translated the authors’ MATLAB code into R and could not confirm exact equivalence with MATLAB’s test output.
+
+## Time
+
+- Your time (hours): 0.8 hours (Around 50 minutes)
+- Agent wall-clock time (hours): Approximately 0.19 hours for the
+  reproduction session (11 minutes 21 seconds), plus 0.1 hour (5 minutes 16 seconds) for the
+  earlier target-preparation and handoff work.
+- Stopped at the 4-hour cap? What remained: No. All three selected
+  targets were attempted and produced results. The original MATLAB
+  script was not executed; its relevant analysis was translated into R.
+
+## Assessment
+
+The primary Experiment 2 result was analytically reproducible from the authors’ original data using an R translation of their analysis code. All three selected targets matched the published values at the reported precision. The authors’ code was important for clarifying that choice repetition was assigned to the later trial’s tone, a detail not explicit in the paper. Exact equivalence with MATLAB’s Wilcoxon output remains unconfirmed, although all tested implementations satisfied the published significance threshold. A variable codebook, explicit descriptions of repetition coding and first-trial handling, and a label on the ±0.98 in the Target 3 sentence, would make independent verification faster. Unlike the parallel Experiment 1 sentence ("53.16 ± 1.17% (mean ± SEM)"), that sentence does not say its ± is an SEM.
+
+## AI documentation
+
+- Agent and interface: Claude Code (CLI), used across two sessions.
+  Session 1 continued the earlier Part A conversation. I specified and
+  reviewed the three Experiment 2 targets, and Claude extracted their
+  quotations and published values from the PDF and drafted the Article
+  and Target outcomes sections before the original data were opened.
+  It also created `HANDOFF.md`. During the checker's review, the Article
+  wording and Target outcomes introduction were revised; the target
+  table and pre-analysis notes remained unchanged. Session 2 started in Part B folder and read
+  `HANDOFF.md`, completed the materials inventory and reproduction,
+  rendered the report, and drafted the agent's summary and factual AI
+  documentation. It left the Checker's verdict, Time, and Assessment
+  sections for me to complete.
+- Model and version, if the tool reports it: Claude Opus 5.5 (`claude-opus-5-5`) in session 2.
+  Part A's documentation records the same model for session 1.
+- Context you gave it (files, instructions, any context file): Session 1: my prompt named
+  the three Experiment 2 targets I had selected, marked Target 1 as the classmate project's
+  key effect, and gave the classmate's repository URL. It asked Claude to fill the Article
+  and Target outcomes sections from the paper PDF, with a short exact quotation, the
+  published values and the page/figure reference for each target. It also asked Claude to
+  distinguish SEM from confidence intervals, to save the targets before accessing any
+  datasets, and not to download, open or analyse data at that step. Session 2 started from
+  `HANDOFF.md`, this file (with the Article and Target outcomes sections already
+  filled in), and the article PDF `s41467-024-51729-4.pdf`. It also used `../part A/ps3_partA.qmd`
+  as a model for the report's structure. Instructions: use the original authors' OSF data and
+  code (OSF.IO/PA75Q). Use the classmate's repo only to identify the project and key effect.
+  Keep the targets unchanged. Document materials, exclusions, missing responses, coding and
+  aggregation. For Targets 1–2, compute participant-level Rare − Common differences, their
+  mean, SEM and two-sided Wilcoxon signed-rank tests. For Target 3, compute the mean and
+  check whether ±0.98 is the SEM. Keep the code visible, render, and add an Agent's
+  summary. Leave the Checker's verdict and Assessment blank. No `CLAUDE.md` or other
+  context file. During session 2 the agent downloaded the OSF materials into `osf_pa75q/`
+  and installed the R package `R.matlab`.
+- Number of times you intervened, and the most important intervention: I made one substantive intervention during the reproduction session.
+  After Claude summarized the handoff and asked whether to proceed,
+  I provided analysis instructions and clarified that Part B permits
+  substantive assistance, correcting the file-location-only restriction
+  carried over from Part A. Claude asked no further questions during
+  the reproduction. Earlier preparation exchanges concerned file
+  locations, the working directory, and creating the handoff; these
+  are documented in the preparation transcript.
+- Transcripts: Two Claude Code conversation records cover Part B:
+  - **[Target preparation (session 1)](https://github.com/kkaiwei/problem_sets3/blob/master/transcripts/partB-preparation.txt):** the continuation of the earlier session in which
+    the Article and Target outcomes sections and `HANDOFF.md` were prepared before the
+    original authors' data or analysis code were opened. This export also contains the
+    earlier Part A conversation because both preparation tasks used the same session.
+  - **[Reproduction (session 2)](https://github.com/kkaiwei/problem_sets3/blob/master/transcripts/partB-final.txt):** the fresh Part B session that read the handoff,
+    inventoried and downloaded the authors' materials, translated the analysis into R,
+    and rendered this report. Its user prompts began with (1) "read the
+    handoff" and (2) the go-ahead message beginning "Go ahead with the materials inventory
+    and reproduction."
