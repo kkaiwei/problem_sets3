@@ -1,0 +1,481 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.332
+           Opus 5.5 · Claude Ultra
+ ▘▘   ▝▝   ~/code/psych251-ps3/part B
+
+
+❯ read the handoff                                                              
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && ls -la && find . -maxdepth
+      3 -iname '*handoff*' 2>/dev/null; ls -la .. 2>/dev/null; find .. -maxdepth
+      3 -iname '*h…)
+  ⎿  total 3432
+     drwxr-xr-x  6 hazel  staff      192 Nov 29 22:41 .
+     drwxr-xr-x  5 hazel  staff      160 Nov 29 22:06 ..
+     … +13 lines (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && cat HANDOFF.md && echo
+      "=====QMD=====" && cat ps3_partB.qmd)
+  ⎿  # Handoff: PS3 Part B (Feng & Rutledge, 2024)
+
+     Written by the Claude Code session that did Part A, for the session th
+     … +168 lines (ctrl+o to expand)
+
+⏺ I've read the handoff and the current ps3_partB.qmd.
+
+  Where things stand
+  - Done: the title, the Article section and the Target outcomes section. These
+    were written from the PDF alone, before anyone looked at the data, so the
+    targets are locked.
+  - The three targets, all from Experiment 2 (n = 200):
+    a. The key effect: participants chose the risky option more on Rare than
+       Common trials, by +4.03 ± 1.06 percentage points (mean ± SEM; Wilcoxon
+       signed rank, p < .001).
+    b. They repeated their previous choice less on Rare than Common trials, by
+       −3.62 ± 0.89 percentage points (p < .001).
+    c. Overall, they chose the risky option on 47.54 ± 0.98% of trials. The
+       paper doesn't label this "±", but it's probably SEM; that needs checking
+       against the data.
+  - Not started: the Materials inventory, the Reproduction code, the Agent's
+    summary and the AI documentation.
+  - Not opened yet: the OSF data and code (OSF.IO/PA75Q) and the classmate's
+    repo (psych251/feng2024).
+
+  Rules carried over
+  - All code stays visible and runnable in the qmd, and the numbers it produces
+    are shown.
+  - Comparisons are against SEM, not confidence intervals.
+  - I'll add an Agent's summary section before the Checker's verdict, saying
+    which targets I think were reproduced and what's unfinished.
+  - The Checker's verdict and Assessment sections stay blank, and the author
+    stays [Your name].
+  - I work on my own and only ask you where files are.
+
+  Environment: R 4.6.1 and Quarto are installed, with tidyverse and the related
+  packages. afex, car, effectsize and emmeans are not installed. The Read tool
+  can't render the PDF, so I'll pull its text with pypdf.
+
+  Next steps:
+  1. Download the OSF files and open the classmate's repo, then fill in the
+     Materials inventory.
+  2. Write the load, preprocess and analysis chunks for the three targets, with
+     Wilcoxon tests.
+  3. Render the qmd.
+  4. Write the Agent's summary.
+
+  Should I go ahead?
+
+✻ Cogitated for 27s · done 10:45 PM
+
+※ recap: We're reproducing three Experiment 2 results from Feng & Rutledge (2024) for PS3 Part B, and the targets are already locked from the paper. Next, once you say go, I'll download the OSF data and code to fill in the Materials inventory. (turn off recaps in /config)
+
+❯ Go ahead with the materials inventory and reproduction.                       
+                                                                                
+  A correction: this is Part B, so I may answer substantive questions and help  
+  with the analysis. Record my interventions.                                   
+                                                                                
+  Use the original authors’ data and code from OSF.IO/PA75Q. The classmate’s    
+  repository identifies the replication project and key effect; use the         
+  original authors’ materials for the reproduction.                             
+                                                                                
+  Keep the saved target list unchanged. Document available and missing          
+  materials, exclusions, missing responses, variable coding, and aggregation    
+  choices.                                                                      
+                                                                                
+  For Targets 1 and 2, calculate participant-level Rare-minus-Common            
+  differences, their group means and SEMs, and the two-sided Wilcoxon           
+  signed-rank tests. Follow and document the original authors’ methods.         
+                                                                                
+  For Target 3, reproduce the overall risky-choice percentage and its           
+  uncertainty estimate. This is descriptive; no additional Wilcoxon test is     
+  needed. Check whether the reported ±0.98 corresponds to SEM.                  
+                                                                                
+  Keep the loading, preprocessing, and analysis code visible and runnable.      
+  Render the report, then add an Agent’s summary explaining numerical matches,  
+  discrepancies, assumptions, and unfinished work.                              
+                                                                                
+  Fill factual AI documentation where known. Leave the Checker's verdict and    
+  Assessment blank for me. You may set the author to Hazel.                     
+                                                                                
+  Proceed through the attempt without additional routine approval pauses. Ask   
+  if a substantive ambiguity genuinely needs my decision.                       
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part A" && ls -la && find . -maxdepth
+      3 -not -path '*/.*' | head -50 && sed -n '1,400p' ps3_partA.qmd)
+  ⎿  total 248
+     drwxr-xr-x  9 hazel  staff    288 Nov 29 22:06 .
+     drwxr-xr-x  5 hazel  staff    160 Nov 29 22:06 ..
+     … +441 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && curl -sS -m 60
+      "https://api.osf.io/v2/nodes/…)
+  ⎿  exit 0
+     Surprising sounds influence risky decision making
+     https://github.com/RutledgeLab/2024_sensory_surprises_risky_decisions
+     … +9 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && cat > list_osf.py <<'EOF'
+      import json, sys,…)
+  ⎿  ==  osfstorage
+     /Feng_preregistration_09012023.pdf  size=458274  modified=2023-09-01T2
+     1:56:36.563838  dl=https://osf.io/download/457ky/
+     … +44 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && mkdir osf_pa75q && cd
+      osf_pa75q && mkdir -p data_csv data_mat && set -e
+      dl() { curl -sS -L -m 300 --fail -o "$1" "…)
+  ⎿  Feng_preregistration_09012023.pdf   458274
+     README.md     2799
+     LICENSE     1068
+     … +27 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B/osf_pa75q" && cat README.md &&
+      echo ==== && head -5 data_csv/Exp2_data_subjdata.csv && echo && head -5
+      data_csv/Exp2_d…)
+  ⎿  # Surprising sounds influence risky decision making
+
+     ### FOLDER CONTENTS
+     … +79 lines (ctrl+o to expand)
+
+⏺ Downloaded the OSF materials (prereg, code, Exp 2 data) into part 
+  B/osf_pa75q/; now reading the authors' MATLAB script to follow their method.
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B/osf_pa75q" && sed -n '1,260p'
+      run_mainfigures.m)
+  ⎿  %% Surprising Sounds influence risky decision making
+
+     % load the seven studies
+     … +257 lines (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B/osf_pa75q" && grep -n
+      "function\|signrank\|sem\|std(\|sqrt\|fprintf\|disp(" run_mainfigures.m |
+      head -120)
+  ⎿  258:    fprintf(sprintf('fitting model to participant %.0f of %.0f...\
+     n',s,length(alldata)))
+     285:    fprintf(sprintf('fitting model to participant %.0f of %.0f, st
+     … +90 lines (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B/osf_pa75q" && sed -n
+      '895,1015p' run_mainfigures.m)
+  ⎿  end
+     … +117 lines (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && python3 -I -c "import
+      scipy, numpy; print('scipy', scipy.__version__)" 2>&1; Rscript -e 'ip <-
+      rownames(installed.…)
+  ⎿  scipy 1.17.0
+     [1] "tidyverse" "knitr"
+     1.10.18
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && Rscript -e '
+      suppressMessages(library(tidyverse))…)
+  ⎿  Rows: 24,000
+     Columns: 13
+     $ participantPrivateID <dbl> 3416166, 3416166, 3416166, 3416166, 34161
+     … +48 lines (ctrl+o to expand)
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && cat > inspect_mat.py <<'EOF'
+      import sys, sci…)
+  ⎿  ['alldata']
+     shape (200, 1) fields ('UTCDate', 'ParticipantPrivateID', 'TaskName',
+     'data', 'hdr', 'TrialOutcomeOrder', 'ToneOrder', 'expectationCheck', '
+     … +24 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && cat > inspect_mat2.py <<'EOF'
+      import sys, sc…)
+  ⎿  hdr: ['Trial', 'empty', 'Certain', 'Gain', 'Loss', 'empty', 'Gambled',
+      'Outcome', 'RT', 'empty', 'empty', 'empty', 'TimeElapsed', 'TotalScor
+     e', 'TrialOutcome', 'Tone']
+     … +19 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ The Exp 2 data is complete: 200 participants × 120 trials, with no missing
+  responses. The .mat columns line up with the CSV. Next I'm checking the paper
+  and preregistration for exclusion rules.
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && grep -n -i "expectation\|ex
+      clu\|remove\|isnan\|nan(\|attention\|phq\|gad_score\|exp2\b\|study2\b"
+      osf_pa75q/run_ma…)
+  ⎿  17:exp2 = alldata;
+     37:datasets = {exp1,exp2};
+     38:exp1exp2 = vertcat(datasets{:}); % combines multiple struct arrays
+     … +39 lines (ctrl+o to expand)
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && grep -n -i "n =
+      \|exclu\|attention\|expectat…)  ⎿  10:across seven experiments (totaln = 1600). Rare auditory sequences p
+     receding
+     34:and can attract attention
+     … +61 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && sed -n
+      '140,160p;218,232p;1005,1080p' s41467…)
+  ⎿  Results
+     Sensory prediction errors increase risk taking
+     We ﬁrst asked whether rare auditory sequences increased risk taking.
+     … +109 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && grep -n -i "statistical\|signed
+      rank\|wilcox…)
+  ⎿  72:learning. Auditory stimuli are easily manipulated, statistically we
+     ll
+     204:than in Experiment 1 ( p < 0.001, two-sided Wilcoxon rank sum test
+     … +33 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(gh api repos/psych251/feng2024 --jq '{full_name, description,
+      default_branch, pushed_at, html_url}' 2>&1; gh api
+      repos/psych251/feng2024/contents --jq '.[] | "\…)
+  ⎿  {"default_branch":"main","description":"PSYCH 251 Replication Project
+     of Experiment 2 from Feng \u0026 Rutledge (2024): Surprising sounds in
+     fluence risky decision making.","full_name":"psych251/feng2024","html_
+     … +30 lines (ctrl+o to expand)
+
+⏺ Bash(gh api repos/psych251/feng2024/readme --jq '.content' | base64 -d | head
+      -80; echo ====; gh api repos/psych251/feng2024/contents/writeup --jq '.[]
+      | "\(.type)\t…)
+  ⎿  # Psych 251 experiment template
+
+     Everything you need to run a web experiment for your replication proje
+     … +71 lines (ctrl+o to expand)
+
+⏺ Bash(gh api repos/psych251/feng2024/contents/writeup/replication-report.qmd
+      --jq '.content' | base64 -d >
+      /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part…)
+  ⎿      1030 /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B
+     /cb6b12aa-e13e-474b-982d-7e593ed7461c/scratchpad/classmate_report.qmd
+     2:title: "Replication of Experiment 2 of Feng & Rutledge (2024, Nature
+     … +52 lines (ctrl+o to expand)
+
+⏺ The classmate's repo confirms the project replicates Experiment 2, with Target
+  1 as its key effect. I'm installing R.matlab next so I can check the CSVs
+  against the authors' .mat files. · summary
+
+⏺ Bash(Rscript -e 'install.packages("R.matlab", repos =
+      "https://cloud.r-project.org", quiet = TRUE); library(R.matlab);
+      cat("R.matlab", as.character(packageVersion("R…)
+  ⎿  The following objects are masked from ‘package:base’:
+
+         getOption, isOpen
+     … +2 lines (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && Rscript -e '
+      suppressMessages({library(tidyverse); library(R.matlab)})…)
+  ⎿  List of 1
+      $ alldata:List of 2400
+       ..$ : chr [1, 1] "22/03/2021 14:47:27"
+     … +37 lines (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && Rscript -e '
+      suppressMessages({library(tidyverse); library(R.matlab)})…)
+  ⎿  [1]  12 200   1
+     [
+       [
+     … +39 lines (ctrl+o to expand)
+
+⏺ Now drafting the analysis in a scratch R script to check the numbers before
+  writing them into the qmd.
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && cat >
+      /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa-e13
+      e-474b-982d-7e593ed7461c/scratchpa…)
+  ⎿  24000
+            trial      certain         gain         loss      gambled
+     outcome
+     … +68 lines (ctrl+o to expand)
+
+⏺ The numbers match the paper: +4.03 ± 1.06, −3.62 ± 0.89 and 47.54 ± 0.98
+  (SEM), all with p < .001. I'm checking whether the floating-point tie handling
+  affects the test statistic.
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && cat >>
+      /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa-e13
+      e-474b-982d-7e593ed7461c/scratchp…)
+  ⎿  ---- precision checks
+     distinct abs values raw vs rounded (risk): 68 35
+     distinct abs values raw vs rounded (stay): 155 152
+     … +17 lines (ctrl+o to expand)
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && head -c 2500
+      Feng_preregistration_09012023.p…)
+  ⎿   1
+     Surprising sounds bias risky decision making
+     Gloria W Feng & Robb B Rutledge
+     … +66 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part A/transcripts" && ls -la; grep -n
+      -i "feng\|part b\|partB" partA.txt | head -20; date; stat -f '%SB %N'
+      "/Users/hazel/co…)
+  ⎿  total 40
+     drwxr-xr-x  3 hazel  staff     96 Nov 29 19:01 .
+     drwxr-xr-x  9 hazel  staff    288 Nov 29 22:06 ..
+     … +4 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/hazel/code/psych251-ps3/part B
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B/osf_pa75q" && grep -n
+      "^%%\|^function" run_mainfigures.m | head -40; md5
+      data_csv/Exp2_data_taskdata.csv data_csv/Exp2…)
+  ⎿  1:%% Surprising Sounds influence risky decision making
+     35:%% Combine individual experiments
+     46:%% select a single study to make plots for
+     … +28 lines (ctrl+o to expand)
+
+⏺ Writing the report now. First, one more coding check: I'm confirming from
+  outcome that gambled = 1 means the risky option was chosen.
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && Rscript -e '
+      suppressMessages(library(tidyverse))…)
+  ⎿  # A tibble: 3 × 3
+       gambled outcome_is     n
+         <dbl> <chr>      <int>
+     … +6 lines (ctrl+o to expand)
+
+  Made 1 scratchpad edit +490 (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B/osf_pa75q" && grep -n "(:,
+      *6)\|(:,6\|, *6)" *.m | head; grep -n "data(:,\|t(:,"
+      fitmodel_omnibus_persevrb.m | head)
+  ⎿  run_mainfigures.m:540:apav_params_model_1 = nan(length(alldata),6);
+     122:    oddball = data.data(:,16)~=1;
+     148:    utilcertain = (data.data(:,3)>0).*abs(data.data(:,3)).^alphaga
+     … +6 lines (ctrl+o to expand)
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa
+      -e13e-474b-982d-7e593ed7461c/scratchpad && python3 -I - <<'EOF'
+      p = 'bottom.qmd'…)
+  ⎿  3c3
+     < author: "[Your name]"
+     ---
+     … +10 lines (ctrl+o to expand)
+
+⏺ The top sections are unchanged apart from the author line. Rendering now.
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && quarto render ps3_partB.qmd
+      2>&1 | tail -25)  ⎿  26/27 [sensitivity-stay]
+     27/27
+     output file: ps3_partB.knit.md
+     … +21 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && python3 -I - <<'EOF'
+      import re, html…)
+  ⎿  Checks: data files, structure, coding, exclusions
+       Preprocessing and aggregation
+       Analysis
+     … +126 lines (ctrl+o to expand)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && python3 -I - <<'EOF'
+      import re, html…)
+  ⎿  Checks: data files, structure, coding, exclusions
+      The CSV and the .mat the authors’ script reads should hold identical
+     data. Rows are matched by participant and position, because the script
+     … +399 lines (ctrl+o to expand)
+
+⏺ All three targets render without errors and match. I'm fixing the inline
+  number formatting next, since W came out in scientific notation and the p
+  ranges were rounded too coarsely. · summary
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && python3 -I - <<'EOF'
+      p = 'ps3_partB.qmd'…)
+  ⎿  Output created: ps3_partB.html
+     Outcomes I believe were reproduced:
+      Target 1 (key effect), Rare − Common risky choice: matches at the pap
+     … +28 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+⏺ Bash(cd "/Users/hazel/code/psych251-ps3/part B" && diff <(sed -n '1,71p'
+      /private/tmp/claude-501/-Users-hazel-code-psych251-ps3-part-B/cb6b12aa-e13
+      e-474b-982d-7e593e…)
+  ⎿  3c3
+     < author: "[Your name]"
+     ---
+     … +35 lines (ctrl+o to expand)
+
+⏺ All three targets reproduced to the precision the paper reports. The report is
+  rendered at ps3_partB.html.
+
+  ┌───────────────────────┬─────────┬──────────────┬───────────────────────┐
+  │           #           │  Paper  │  Reproduced  │ Wilcoxon (two-sided)  │
+  ├───────────────────────┼─────────┼──────────────┼───────────────────────┤
+  │ 1 (key effect) Rare − │ 4.03 ±  │ 4.0333 ±     │ W = 11686, p =        │
+  │  Common, risky choice │ 1.06    │ 1.0605       │ 9.2e-05 (paper: p <   │
+  │                       │         │              │ 0.001)                │
+  ├───────────────────────┼─────────┼──────────────┼───────────────────────┤
+  │ 2 Rare − Common,      │ −3.62 ± │ −3.6218 ±    │ W = 7033, p = 2.3e-04 │
+  │ repeating the         │  0.89   │ 0.8872       │  (paper: p < 0.001)   │
+  │ previous choice       │         │              │                       │
+  ├───────────────────────┼─────────┼──────────────┼───────────────────────┤
+  │ 3 Overall risky       │ 47.54 ± │ 47.5417 ±    │ not tested            │
+  │ choice                │  0.98   │ 0.9819       │                       │
+  └───────────────────────┴─────────┴──────────────┴───────────────────────┘
+
+  All ± values are SEMs. For Target 3, only the SEM rounds to 0.98; the SD
+  (13.89) and the 95% CI half-width (1.94) don't. The saved targets are
+  unchanged; the only edit above the Materials inventory is the author line, now
+  "Hazel".
+
+  How I did it
+  - Data: I downloaded the authors' OSF materials into osf_pa75q/. The code and
+    data on OSF come from the authors' linked GitHub repo.
+  - CSV vs. .mat: I used the CSV export. A check in the report shows it matches
+    the .mat file the authors' MATLAB script loads on every shared column.
+  - Method: I translated the authors' code for Figs. 2A and 3A from MATLAB into
+    R. MATLAB isn't installed, so the original script was never run.
+  - Sample: 200 participants × 120 trials. There are no exclusions (neither the
+    paper nor the script applies any) and no missing responses.
+  - Coding:
+    - Common trials are tone 1 (AAAAAA) and Rare trials are tone 2 or 3.
+    - gambled = 1 means the risky option was chosen. The outcome column confirms
+      this.
+    - A "stay" compares each trial with the one before it, and is counted under
+      the tone heard before the later trial, as in the authors' code.
+  - Aggregation: each participant's percentages and Rare − Common differences
+    come first; the mean, SEM and test are taken across participants.
+  - Preregistration: the one on OSF is for Experiment 7, not Experiment 2.
+
+  Assumptions and caveats
+  - Exact W and p are unconfirmed. The paper reports only p < 0.001, and I
+    couldn't run MATLAB. Depending on how ties and continuity correction are
+    handled, W for Target 1 ranges from 11675.5 to 11686. Every variant has p <
+    0.001.
+  - Target 2 depends on how stays are counted. The paper doesn't say whether a
+    stay counts under the later trial's tone or the earlier one's. Counting it
+    under the earlier trial's tone gives −3.10 ± 0.82, which doesn't match the
+    paper, so the match depends on following the authors' code.
+  - Classmate's repo: I used it only to confirm that the project replicates
+    Experiment 2 and that its key effect is Target 1. My keyword search showed a
+    few lines of their analysis and a comment saying they also get 4.03 ± 1.06.
+    I used nothing from it, and the report says so.
+
+  Other changes
+  - I installed the R package R.matlab, which reads the .mat file for the
+    cross-check. The target numbers don't depend on it.
+  - AI documentation is filled in and records one intervention so far: your
+    go-ahead message, including the correction that you can answer substantive
+    questions in Part B.
+  - The Checker's verdict, Time and Assessment sections are blank for you.
+
+  Still to do
+  - Export the transcript, for example /export transcripts/partB.txt, and add
+    the link to the AI documentation. The Part B target-writing from the earlier
+    session isn't in partA.txt.
+  - For your Time section: the data download started at 22:59 and the final
+    render finished at 23:09.
+
+✻ Cogitated for 11m 21s · done 11:10 PM
+
+※ recap: All three Part B targets for the Feng & Rutledge check matched the paper using the authors' OSF data, and the report rendered with the verdict and assessment left blank for you. Next, export the transcript with /export transcripts/partB.txt and link it. (turn off recaps in /config)
