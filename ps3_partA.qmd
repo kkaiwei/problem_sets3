@@ -1,0 +1,397 @@
+---
+title: "Reproducibility check: Shah, Shafir, & Mullainathan (2015)"
+author: "Hazel"
+date: today
+format:
+  html:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Article
+
+- Citation and DOI: Shah, A. K., Shafir, E., & Mullainathan, S. (2015). Scarcity frames
+  value. *Psychological Science, 26*(4), 402–412. <https://doi.org/10.1177/0956797614563958>
+- Data/materials repository URL: <https://osf.io/vyibm/files/> (the URL given in the paper's
+  Open Practices statement). This check used the copies supplied in `article/data/`.
+  Nothing was downloaded from OSF.
+- Part A (known case) or Part B (a classmate's project paper): **Part A.** The target is
+  Study 6 (time scarcity), as specified in `article/reproducibilityReport.Rmd`.
+- Part B only: the classmate's project repo, and which target outcome is its key effect:
+  not applicable.
+
+## Target outcomes
+
+Written **before** opening the data. These are quoted from the Study 6 Results paragraph
+(p. 408). They were identified from the paper before the data file was opened, and they are
+also the targets set in `reproducibilityReport.Rmd`. The full passage:
+
+> "One participant was excluded because of a computer malfunction during the game. Time-rich
+> participants rated the loss as more expensive when they thought about a small account
+> (M = 8.31, 95% CI = [7.78, 8.84]) than when they thought about a large account (M = 6.50,
+> 95% CI = [5.42, 7.58]), whereas time-poor participants' evaluations did not differ between
+> the small-account condition (M = 8.33, 95% CI = [7.14, 9.52]) and the large-account
+> condition (M = 8.83, 95% CI = [7.97, 9.69]). A 2 (scarcity condition) × 2 (account
+> condition) analysis of variance revealed a significant interaction, F(1, 69) = 5.16,
+> p < .05, ηp2 = .07." (Shah et al., 2015, p. 408)
+
+Table 1 of the paper gives the Study 6 sample as N = 74 and n = 73 analysed.
+
+| # | Target outcome (quoted) | Paper value(s) |
+|---|---|---|
+| 1 | Cell means: "Time-rich participants rated the loss as more expensive when they thought about a small account (M = 8.31 …) than when they thought about a large account (M = 6.50 …), whereas time-poor participants' evaluations did not differ between the small-account condition (M = 8.33 …) and the large-account condition (M = 8.83 …)" | Rich/small 8.31; rich/large 6.50; poor/small 8.33; poor/large 8.83 |
+| 2 | 95% CIs on those four means: "95% CI = [7.78, 8.84]", "[5.42, 7.58]", "[7.14, 9.52]", "[7.97, 9.69]" | Rich/small [7.78, 8.84]; rich/large [5.42, 7.58]; poor/small [7.14, 9.52]; poor/large [7.97, 9.69] |
+| 3 | "A 2 (scarcity condition) × 2 (account condition) analysis of variance revealed a significant interaction, F(1, 69) = 5.16, p < .05, ηp2 = .07." | F(1, 69) = 5.16; p < .05; ηp² = .07 (df imply n = 73) |
+
+## Materials inventory
+
+| Item | Available? | Notes |
+|---|---|---|
+| Raw data | Yes | `study 6-accessible-feud.xlsx`. Sheet `raw` is the round-by-round game log and sheet `demo` holds demographics. The outcome rating appears only in the participant-level sheet listed in the next row. |
+| Processed data | Yes | Sheet `cric` of the `.xlsx` and `study 6-accessible-feud.sav`: one row per participant (N = 74), with columns `Subject`, `Cond`, `Slack`, `Large`, `tmest`, `expense` and `error`. The two files hold identical values (checked below). The `cric` sheet also contains an Excel pivot table of cell means computed on all 74 participants. The `.sav` contains a saved SPSS filter, `filter_$`, labelled "subject<>16 & slack=1". |
+| Codebook / variable descriptions | No | There is no codebook. I worked out the variable meanings from the paper and the game code (`methods/study6.zip`, `classes.php`). `Cond` 0 and 2 mean a 75 s budget; 1 and 3 mean 250 s. `Cond` < 2 means the small-account question. `expense` is the 1–11 rating. `tmest` is the participant's recalled account size in seconds. For Study 6, `consolidated methods.docx` says only "See posted .zip file". |
+| Analysis code | No | There is no SPSS syntax or script. The only traces of the analysis are the pivot table and the SPSS filter variable. The paper does not say how the CIs were computed or which participant was excluded. |
+| Preregistration | No | None is mentioned (paper published 2015). |
+
+On materials: `methods/study6.zip` contains the full PHP/JS source of the Family Feud task,
+including the exact wording of the rating question. The `data/` folder inside the zip holds
+only empty placeholder files.
+
+## Reproduction
+
+All paths are relative to this file. No packages beyond the tidyverse, `readxl`, `haven` and
+`knitr` are needed; the ANOVA uses base R.
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(readxl)  # .xlsx
+library(haven)   # .sav
+library(knitr)   # kable
+```
+
+```{r}
+#| label: load
+feud_xlsx <- "article/data/study 6-accessible-feud.xlsx"
+feud_sav  <- "article/data/study 6-accessible-feud.sav"
+
+excel_sheets(feud_xlsx)
+
+# Participant-level data. Columns H–N of this sheet hold an Excel pivot table, so read A–G only.
+raw_xlsx <- read_excel(feud_xlsx, sheet = "cric", range = cell_cols("A:G"))
+
+# SPSS copy of the same data (used as a cross-check and for its saved filter variable)
+raw_sav <- read_sav(feud_sav)
+
+glimpse(raw_xlsx)
+```
+
+```{r}
+#| label: preprocess
+# 1. Check that the .xlsx and .sav files agree
+xl  <- raw_xlsx |> rename_with(str_to_lower)
+sav <- raw_sav  |> zap_labels() |> rename_with(str_to_lower)
+
+both <- inner_join(xl, sav, by = "subject", suffix = c("_xlsx", "_sav"))
+tibble(
+  rows_xlsx = nrow(xl), rows_sav = nrow(sav), rows_matched = nrow(both),
+  identical_values = with(both, all(cond_xlsx == cond_sav, slack_xlsx == slack_sav,
+                                    large_xlsx == large_sav, tmest_xlsx == tmest_sav,
+                                    expense_xlsx == expense_sav))
+) |> kable()
+
+# 2. Check the condition coding. Cond should equal Slack + 2*Large. If Slack = 1 means "rich"
+#    and Large = 1 means "large account", the median recalled account (tmest) in each cell
+#    should match the game's budgets: poor 75/5 = 15 s per round or 75 s total;
+#    rich 250/5 = 50 s per round or 250 s total.
+all(xl$cond == xl$slack + 2 * xl$large)
+
+xl |>
+  group_by(cond, slack, large) |>
+  summarise(n = n(), median_tmest = median(tmest), .groups = "drop") |>
+  kable()
+
+# 3. Label the two between-subjects factors
+d_all <- xl |>
+  mutate(scarcity = factor(slack, levels = c(0, 1), labels = c("poor", "rich")),
+         account  = factor(large, levels = c(0, 1), labels = c("small", "large")))
+```
+
+**Exclusion.** The paper says one participant was excluded for a computer malfunction but does
+not say which one. `article/reproducibilityReport.Rmd` says the authors later identified
+participant #16. The authors' own SPSS file agrees: its saved filter variable is labelled as
+follows.
+
+```{r}
+#| label: exclusion-evidence
+attr(raw_sav$`filter_$`, "label")
+```
+
+The filter excludes subject 16. It also restricts to `slack = 1` (the rich group), probably
+for a simple-effects test, so its 0/1 values are not the analysis sample. Only the
+`subject<>16` part is used here. The `raw` game log is not useful evidence either way: subject
+16 has a single logged round with missing `Points`, but other subjects also have missing
+`Points` or only one logged round. The `analysis-sensitivity` chunk below checks how much the
+results depend on which participant is dropped.
+
+```{r}
+#| label: exclude
+excluded <- 16
+d <- d_all |> filter(!subject %in% excluded)
+
+nrow(d)  # paper: n = 73
+d |> count(scarcity, account) |> kable()
+```
+
+### Target 1: cell means
+
+```{r}
+#| label: analysis
+paper <- tribble(
+  ~scarcity, ~account, ~paper_M, ~paper_lo, ~paper_hi,
+  "rich",    "small",  8.31,     7.78,      8.84,
+  "rich",    "large",  6.50,     5.42,      7.58,
+  "poor",    "small",  8.33,     7.14,      9.52,
+  "poor",    "large",  8.83,     7.97,      9.69
+)
+
+desc <- d |>
+  group_by(scarcity, account) |>
+  summarise(n = n(), M = mean(expense), SD = sd(expense), .groups = "drop") |>
+  mutate(across(c(scarcity, account), as.character)) |>
+  left_join(paper, by = c("scarcity", "account")) |>
+  arrange(desc(scarcity), desc(account))
+
+desc |>
+  transmute(scarcity, account, n, M = round(M, 4), SD = round(SD, 3), paper_M,
+            match_2dp = round(M, 2) == paper_M) |>
+  kable()
+```
+
+### Target 2: 95% confidence intervals
+
+The paper does not say how its CIs were computed, so three common methods are compared
+below.
+
+- **Normal approximation** (`z` below): M ± 1.96 · SD/√n per cell. This is what Excel's
+  `CONFIDENCE()` function gives, and the authors summarised the data in Excel.
+- **t, per cell** (`t`): M ± t(.975, n − 1) · SD/√n. This is the usual default, e.g. SPSS
+  *Explore*.
+- **t, pooled** (`pooled`): M ± t(.975, 69) · √(MSE/n), using the ANOVA error term.
+
+```{r}
+#| label: analysis-ci
+mse <- sum(residuals(lm(expense ~ scarcity * account, data = d))^2) / (nrow(d) - 4)
+
+ci <- desc |>
+  mutate(SE        = SD / sqrt(n),
+         z_lo      = M - qnorm(.975) * SE,           z_hi      = M + qnorm(.975) * SE,
+         t_lo      = M - qt(.975, n - 1) * SE,       t_hi      = M + qt(.975, n - 1) * SE,
+         pooled_lo = M - qt(.975, 69) * sqrt(mse / n), pooled_hi = M + qt(.975, 69) * sqrt(mse / n))
+
+# How far is each method from the paper's eight bounds?
+ci |>
+  summarise(across(c(z_lo, t_lo, pooled_lo), \(lo) max(abs(lo - paper_lo))),
+            across(c(z_hi, t_hi, pooled_hi), \(hi) max(abs(hi - paper_hi)))) |>
+  pivot_longer(everything(), names_to = c("method", "bound"), names_sep = "_",
+               values_to = "max_abs_diff") |>
+  group_by(method) |>
+  summarise(max_abs_diff_from_paper = round(max(max_abs_diff), 3)) |>
+  arrange(max_abs_diff_from_paper) |>
+  kable()
+```
+
+The normal-approximation CIs are the only ones within rounding of the paper. The bounds in
+detail:
+
+```{r}
+#| label: analysis-ci-detail
+ci |>
+  mutate(margin = qnorm(.975) * SE,
+         # rounding the mean and the margin separately before adding/subtracting
+         rounded_M_minus_rounded_margin = round(M, 2) - round(margin, 2),
+         rounded_M_plus_rounded_margin  = round(M, 2) + round(margin, 2)) |>
+  transmute(scarcity, account,
+            paper_CI   = sprintf("[%.2f, %.2f]", paper_lo, paper_hi),
+            normal_CI  = sprintf("[%.4f, %.4f]", z_lo, z_hi),
+            normal_CI_2dp = sprintf("[%.2f, %.2f]", z_lo, z_hi),
+            normal_CI_rounded_parts = sprintf("[%.2f, %.2f]", rounded_M_minus_rounded_margin,
+                                              rounded_M_plus_rounded_margin),
+            t_CI_2dp   = sprintf("[%.2f, %.2f]", t_lo, t_hi)) |>
+  kable()
+```
+
+### Target 3: 2 × 2 ANOVA interaction
+
+```{r}
+#| label: analysis-anova
+fit <- aov(expense ~ scarcity * account, data = d)
+summary(fit)
+
+aov_tab <- broom::tidy(fit)
+int     <- filter(aov_tab, term == "scarcity:account")
+res     <- filter(aov_tab, term == "Residuals")
+eta_p2  <- int$sumsq / (int$sumsq + res$sumsq)
+
+tibble(df1 = int$df, df2 = res$df, F = round(int$statistic, 3),
+       p = round(int$p.value, 4), partial_eta_sq = round(eta_p2, 4)) |>
+  kable()
+```
+
+The cells are unbalanced (21/18/16/18), so the sum-of-squares type could matter. In a 2 × 2
+design it doesn't change the interaction test. Type III tests with sum-to-zero contrasts give
+the same interaction F (only the main effects change):
+
+```{r}
+#| label: analysis-anova-type3
+fit_lm <- lm(expense ~ scarcity * account, data = d,
+             contrasts = list(scarcity = contr.sum, account = contr.sum))
+drop1(fit_lm, . ~ ., test = "F")
+```
+
+### Summary: paper vs. reproduced
+
+```{r}
+#| label: analysis-compare
+fmt_ci <- \(lo, hi) sprintf("[%.2f, %.2f]", lo, hi)
+
+bind_rows(
+  ci |> transmute(target = "1", quantity = paste0("M, ", scarcity, "/", account),
+                  paper = sprintf("%.2f", paper_M), reproduced = sprintf("%.2f", M)),
+  ci |> transmute(target = "2", quantity = paste0("95% CI, ", scarcity, "/", account),
+                  paper = fmt_ci(paper_lo, paper_hi),
+                  reproduced = paste0(fmt_ci(z_lo, z_hi), " (normal approx.); ",
+                                      fmt_ci(t_lo, t_hi), " (t)")),
+  tibble(target = "3",
+         quantity   = c("F (df)", "p", "partial eta squared"),
+         paper      = c("F(1, 69) = 5.16", "< .05", ".07"),
+         reproduced = c(sprintf("F(%d, %d) = %.2f", int$df, res$df, int$statistic),
+                        sprintf("%.3f", int$p.value), sprintf("%.3f", eta_p2)))
+) |>
+  kable()
+```
+
+### Sensitivity: the exclusion
+
+Two checks, because the paper does not identify the excluded participant. (a) The results
+with no exclusion. (b) A leave-one-out search: drop each of the 74 participants in turn and
+record which single exclusions reproduce all four means (to 2 dp) and F = 5.16.
+
+```{r}
+#| label: analysis-sensitivity
+anova_int <- function(data) {
+  t <- broom::tidy(aov(expense ~ scarcity * account, data = data))
+  i <- filter(t, term == "scarcity:account"); r <- filter(t, term == "Residuals")
+  tibble(n = nrow(data), df2 = r$df, F_int = i$statistic, p_int = i$p.value,
+         eta_p2 = i$sumsq / (i$sumsq + r$sumsq))
+}
+cell_means <- function(data) {
+  data |> group_by(scarcity, account) |> summarise(M = mean(expense), .groups = "drop") |>
+    mutate(across(c(scarcity, account), as.character))
+}
+
+# (a) No exclusion (N = 74)
+no_excl <- anova_int(d_all)
+cell_means(d_all) |> kable(digits = 3)
+no_excl |> kable(digits = 4)
+
+# (b) Leave-one-out search
+loo <- map_dfr(d_all$subject, \(s) {
+  dd <- filter(d_all, subject != s)
+  m  <- cell_means(dd) |> left_join(paper, by = c("scarcity", "account"))
+  anova_int(dd) |>
+    mutate(excluded = s, means_match = all(round(m$M, 2) == m$paper_M),
+           F_match = round(F_int, 2) == 5.16)
+})
+loo_matches <- loo |> filter(means_match, F_match)
+loo_matches |>
+  left_join(select(d_all, subject, scarcity, account, expense), by = c("excluded" = "subject")) |>
+  select(excluded, scarcity, account, expense, F_int, p_int, eta_p2) |>
+  kable(digits = 4)
+range(loo$F_int)  # F for the interaction across all 74 possible single exclusions
+```
+
+## Agent's summary of the reproduction
+
+*Written by the agent (Claude Code), not the checker.*
+
+Analysed sample: n = `r nrow(d)`, with participant 16 excluded. This matches the paper's
+n = 73 and error df of 69.
+
+**Outcomes I believe were reproduced:**
+
+1. **Cell means (Target 1): exact.** All four means match the paper to two decimals:
+   rich/small `r sprintf("%.2f", ci$M[1])`, rich/large `r sprintf("%.2f", ci$M[2])`,
+   poor/small `r sprintf("%.2f", ci$M[3])` and poor/large `r sprintf("%.2f", ci$M[4])`.
+2. **95% CIs (Target 2): reproduced with an inferred method, one bound off by 0.01.** Using
+   the normal approximation (M ± 1.96 · SD/√n), 7 of the 8 bounds match the paper at 2 dp.
+   The eighth is the poor/large lower bound. It comes to `r sprintf("%.4f", ci$z_lo[4])`,
+   which rounds to `r sprintf("%.2f", ci$z_lo[4])`; the paper reports 7.97. The paper's 7.97
+   is exactly what you get by rounding the mean and margin first and then subtracting
+   (8.83 − 0.86), so this looks like a rounding-order difference, not a data difference. The
+   paper does not state its CI method, so this method is my inference from the match.
+   Conventional per-cell t intervals are wider and miss the paper's bounds by up to
+   `r sprintf("%.2f", max(abs(c(ci$t_lo - ci$paper_lo, ci$t_hi - ci$paper_hi))))`.
+3. **Interaction (Target 3): exact.** F(`r int$df`, `r res$df`) =
+   `r sprintf("%.2f", int$statistic)`, p = `r sprintf("%.3f", int$p.value)` (the paper reports
+   p < .05), ηp² = `r sprintf("%.3f", eta_p2)` (paper: .07). In a 2 × 2 design the
+   interaction test is the same under Type I, II and III sums of squares.
+
+**Caveats and unfinished items:**
+
+- **The exclusion relies on information outside the paper.** The paper does not say who was
+  excluded. I followed the note in `reproducibilityReport.Rmd` (participant 16, from
+  correspondence with the authors); the authors' SPSS filter (`subject<>16`) supports it. In
+  the leave-one-out search, `r nrow(loo_matches)` single exclusions reproduce the paper's
+  means and F, participants `r paste(loo_matches$excluded, collapse = ", ")`. All of them are
+  poor/large participants who rated 11, so they give identical results. The reproduced
+  numbers therefore do not depend on exactly who was dropped. They do depend on dropping
+  *someone* from that cell: with no exclusion, F(1, `r no_excl$df2`) =
+  `r sprintf("%.2f", no_excl$F_int)`, p = `r sprintf("%.3f", no_excl$p_int)` and
+  ηp² = `r sprintf("%.3f", no_excl$eta_p2)`.
+- **The CI method is a guess.** It is a well-supported one (8 of 8 bounds within 0.01), but no
+  analysis code was available to confirm it.
+- **No original analysis code** was available to compare against. Only the outputs reported in
+  the paper could be checked.
+- **Not attempted:** anything outside the target outcomes. That includes the Study 6
+  demographics in the Method section (mean age 32.0; 46 female, 28 male), the main effects
+  (the paper reports none for this study), the simple-effects test the `slack = 1` SPSS
+  filter suggests, and the other studies in the paper.
+
+## Checker's verdict
+
+Filled in by you, not the agent.
+
+| # | Paper value | Reproduced value | Verdict (exact / minor / major / not reproducible) | Reason for discrepancy |
+|---|---|---|---|---|
+| 1 | 8.31; 6.50; 8.33; 8.83 | 8.3125; 6.5000; 8.3333; 8.8333 | Exact | All four calculated means match the published means when rounded to two decimal places. |
+| 2 | [7.78, 8.84]; [5.42, 7.58]; [7.14, 9.52]; [7.97, 9.69] | Normal approximation: [7.78, 8.84]; [5.42, 7.58]; [7.14, 9.52]; [7.98, 9.69] | Minor discrepancy | Using normal-approximation intervals, seven of eight endpoints match. The poor/large lower bound is 7.98 rather than 7.97. Separate rounding of the mean and margin could explain this difference, but the authors’ method is not confirmed. |
+| 3 | F(1, 69) = 5.16; p < .05; partial η² = .07 | F(1, 69) = 5.162; p = .0262; partial η² = .0696 |	Exact | F(1, 69) = 5.162 rounds to 5.16; p = .0262 satisfies the published p < .05; partial η² = .0696 rounds to .07. |
+
+Agent's own claim about success, and whether it was right: Claude claimed that all four means and the ANOVA interaction were reproduced at the paper’s reported precision. It described the confidence intervals as nearly reproduced using an inferred method, with one endpoint differing by 0.01. I think the agent’s self-assessment was accurate because the rendered means and interaction matched the paper at its reported precision, and the agent explicitly acknowledged the remaining CI discrepancy rather than claiming an exact match.
+
+## Time
+
+- Your time (hours): 10 minutes
+- Agent wall-clock time (hours): Approximately 0.10 hours (5 minutes 53 seconds, based on the completion message).
+- Stopped at the 4-hour cap? What remained: N/A
+
+## Assessment
+
+The primary Study 6 interaction was reproduced using the supplied data and the worksheet’s exclusion instruction. The means and interaction matched the published results at the reported precision. The confidence intervals retained one endpoint discrepancy of 0.01, and the original CI method remains uncertain. An explicit analysis script, variable codebook, exclusion record, and CI calculation method would have made independent checking easier.
+
+## AI documentation
+
+- Agent and interface (e.g., Claude Code, Codex CLI, Cursor): Claude Code 
+- Model and version, if the tool reports it: Claude Opus 5.5 (`claude-opus-5-5`)
+- Context you gave it (files, instructions, any context file): A single prompt pointing to
+  `./article/` (the article PDF, `reproducibilityReport.Rmd` and `data/`) and
+  `./ps3_check_template.qmd`. The prompt asked the agent to create `ps3_partA.qmd` from the
+  template, keep all code visible, state which outcomes it believed it reproduced and what
+  was unfinished, and leave the Checker's verdict and Assessment sections blank. No
+  `CLAUDE.md` or other context file.
+- Number of times you intervened, and the most important intervention: 0
+- Transcript: [Part A Claude Code transcript](https://github.com/kkaiwei/problem_sets3/blob/master/transcripts/partA.txt)
